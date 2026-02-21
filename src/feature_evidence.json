@@ -1,0 +1,137 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-homepage-that-displays-a-grid-of-song-cards-showing-song-title-artist-and-a-preview-of-lyrics",
+      "featureTitle": "Create a homepage that displays a grid of song cards showing song title, artist, and a preview of lyrics",
+      "files": [
+        "frontend/src/components/SongCard.tsx",
+        "frontend/src/hooks/useGetAllSongs.ts",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-song-detail-page-that-displays-the-full-song-information-including-complete-lyrics-in-telugu-artist-name-album-and-category",
+      "featureTitle": "Implement a song detail page that displays the full song information including complete lyrics in Telugu, artist name, album, and category",
+      "files": [
+        "frontend/src/hooks/useGetSongById.ts",
+        "frontend/src/pages/SongDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-search-bar-in-the-header-that-allows-users-to-search-for-songs-by-title-or-artist-name",
+      "featureTitle": "Add a search bar in the header that allows users to search for songs by title or artist name",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/hooks/useSearchSongs.ts",
+        "frontend/src/pages/SearchResultsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-category-filtering-to-allow-users-to-browse-songs-by-different-categories-worship-praise-devotional-etc",
+      "featureTitle": "Implement category filtering to allow users to browse songs by different categories (worship, praise, devotional, etc.)",
+      "files": [
+        "frontend/src/components/CategoryFilter.tsx",
+        "frontend/src/hooks/useGetSongsByCategory.ts",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-admin-interface-accessible-through-internet-identity-that-allows-authenticated-users-to-add-new-songs-with-all-required-fields",
+      "featureTitle": "Create an admin interface accessible through Internet Identity that allows authenticated users to add new songs with all required fields",
+      "files": [
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/AddSongForm.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useAddSong.ts",
+        "frontend/src/hooks/useGetCallerUserProfile.ts",
+        "frontend/src/hooks/useIsCallerAdmin.ts",
+        "frontend/src/hooks/useSaveCallerUserProfile.ts",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-with-warm-spiritual-colors-such-as-gold-cream-and-deep-burgundy-elegant-telugu-friendly-typography-and-a-clean-layout-that-emphasizes-readability-of-lyrics",
+      "featureTitle": "Design a cohesive visual theme with warm, spiritual colors (such as gold, cream, and deep burgundy), elegant Telugu-friendly typography, and a clean layout that emphasizes readability of lyrics",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

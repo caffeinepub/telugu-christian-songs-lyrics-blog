@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Warm spiritual theme - Light mode */
+        --background: 0.98 0.02 45; /* Warm cream */
+        --foreground: 0.25 0.04 25; /* Deep brown */
+        --card: 1 0.015 50;
+        --card-foreground: 0.25 0.04 25;
+        --popover: 1 0.015 50;
+        --popover-foreground: 0.25 0.04 25;
+        --primary: 0.45 0.08 35; /* Deep burgundy */
+        --primary-foreground: 0.98 0.02 45;
+        --secondary: 0.75 0.12 55; /* Warm gold */
+        --secondary-foreground: 0.25 0.04 25;
+        --muted: 0.92 0.02 45;
+        --muted-foreground: 0.55 0.03 30;
+        --accent: 0.75 0.12 55; /* Gold accent */
+        --accent-foreground: 0.25 0.04 25;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.88 0.03 45;
+        --input: 0.88 0.03 45;
+        --ring: 0.75 0.12 55;
+        --chart-1: 0.646 0.222 41.116;
+        --chart-2: 0.6 0.118 184.704;
+        --chart-3: 0.398 0.07 227.392;
+        --chart-4: 0.828 0.189 84.429;
+        --chart-5: 0.769 0.188 70.08;
+    }
+
+    .dark {
+        --background: 0.18 0.04 25; /* Dark burgundy background */
+        --foreground: 0.95 0.02 45;
+        --card: 0.22 0.04 25;
+        --card-foreground: 0.95 0.02 45;
+        --popover: 0.22 0.04 25;
+        --popover-foreground: 0.95 0.02 45;
+        --primary: 0.75 0.12 55; /* Gold primary in dark */
+        --primary-foreground: 0.18 0.04 25;
+        --secondary: 0.35 0.05 30;
+        --secondary-foreground: 0.95 0.02 45;
+        --muted: 0.28 0.04 25;
+        --muted-foreground: 0.65 0.03 40;
+        --accent: 0.45 0.08 35;
+        --accent-foreground: 0.95 0.02 45;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.95 0.02 45;
+        --border: 0.35 0.04 25;
+        --input: 0.35 0.04 25;
+        --ring: 0.75 0.12 55;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Crimson Text', 'Noto Sans Telugu', serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Cormorant Garamond', 'Noto Sans Telugu', serif;
+        font-weight: 600;
+    }
+
+    .telugu-text {
+        font-family: 'Noto Sans Telugu', sans-serif;
+        line-height: 1.8;
+    }
+}
+
+@layer components {
+    .hero-gradient {
+        background: linear-gradient(135deg, oklch(0.45 0.08 35) 0%, oklch(0.35 0.06 30) 50%, oklch(0.25 0.04 25) 100%);
+    }
+
+    .spiritual-glow {
+        box-shadow: 0 4px 20px oklch(0.75 0.12 55 / 0.15);
+    }
+
+    .lyrics-container {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+}
+

@@ -1,0 +1,147 @@
+{
+  "kind": "build_request",
+  "title": "Create blog platform for Telugu Christian Songs Lyrics",
+  "projectName": "Telugu Christian Lyrics",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model to store song entries with fields: title (Telugu), artist, album, category, lyrics content (Telugu), date added, and view count",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Song data structure includes all required fields",
+        "Songs can be created and retrieved from the backend",
+        "View count can be incremented for each song"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend functions to create new song entries, retrieve all songs, retrieve a single song by ID, search songs by title or artist, and filter songs by category",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All CRUD operations work correctly",
+        "Search functionality returns relevant results",
+        "Category filtering works as expected"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a homepage that displays a grid of song cards showing song title, artist, and a preview of lyrics",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Songs are displayed in a responsive grid layout",
+        "Each card shows title, artist, and lyrics preview",
+        "Cards are clickable to view full song details"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a song detail page that displays the full song information including complete lyrics in Telugu, artist name, album, and category",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Full lyrics are readable and properly formatted",
+        "All song metadata is displayed clearly",
+        "Page increments view count when accessed"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a search bar in the header that allows users to search for songs by title or artist name",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search input is prominently placed in the header",
+        "Search results update as user types or on submit",
+        "Results display matching songs"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement category filtering to allow users to browse songs by different categories (worship, praise, devotional, etc.)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Category filter UI is accessible and intuitive",
+        "Selecting a category filters the song list",
+        "Users can clear filters to see all songs"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create an admin interface accessible through Internet Identity that allows authenticated users to add new songs with all required fields",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin section is protected by Internet Identity authentication",
+        "Form includes all required fields for song entry",
+        "New songs are successfully saved and appear in the blog"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design a cohesive visual theme with warm, spiritual colors (such as gold, cream, and deep burgundy), elegant Telugu-friendly typography, and a clean layout that emphasizes readability of lyrics",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses warm, spiritual tones consistently",
+        "Typography supports Telugu script clearly and beautifully",
+        "Layout prioritizes content readability",
+        "Design creates a reverent, welcoming atmosphere"
+      ]
+    }
+  ],
+  "constraints": [
+    "All Telugu text must be properly encoded and displayed using Unicode",
+    "Use Internet Identity for authentication, no other auth methods"
+  ],
+  "nonGoals": [
+    "Audio playback of songs",
+    "User comments or social features",
+    "Multi-language support beyond Telugu and English",
+    "Video embedding",
+    "External API integrations"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Decorative cross or dove icon with subtle golden glow for the site logo (logo-cross.dim_256x256.png)",
+      "Warm gradient background with soft spiritual imagery for hero section (hero-background.dim_1920x600.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Telugu Christian Lyrics Blog Platform - Frontend",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Create homepage displaying song cards in a grid with title, artist, and lyrics preview",
+      "acceptanceCriteria": [
+        "Songs are displayed in a responsive grid layout",
+        "Each card shows title, artist, and lyrics preview",
+        "Cards are clickable to view full song details"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the main homepage component that fetches all songs using getAllSongs() backend method and displays them in a responsive grid layout. Each song card should show the song title in Telugu, artist name, and a truncated preview of the lyrics (first 100 characters). Cards should be clickable and navigate to the song detail page. Include loading states and error handling."
+        },
+        {
+          "path": "frontend/src/components/SongCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable SongCard component that displays song title, artist, and lyrics preview. The card should be styled with the spiritual theme (warm colors) and support Telugu text rendering. Include hover effects and clickable behavior that accepts an onClick handler."
+        },
+        {
+          "path": "frontend/src/hooks/useGetAllSongs.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches all songs from the backend using the getAllSongs() method. Return the query state including data, isLoading, and error. Enable the query only when the actor is available."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement song detail page showing complete lyrics and all metadata",
+      "acceptanceCriteria": [
+        "Full lyrics are readable and properly formatted",
+        "All song metadata is displayed clearly",
+        "Page increments view count when accessed"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SongDetailPage.tsx",
+          "operation": "create",
+          "description": "Create the song detail page component that fetches a single song by ID using getSongById() backend method. Display the full song title, artist, album, category, complete lyrics in Telugu with proper formatting (preserve line breaks), and view count. The page should automatically increment the view count when loaded. Include back navigation to homepage, loading states, and error handling for missing songs."
+        },
+        {
+          "path": "frontend/src/hooks/useGetSongById.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches a single song by ID using the getSongById(id) backend method. Accept the song ID as a parameter. Return the query state including data, isLoading, and error. Enable the query only when the actor is available and ID is provided."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add search bar in header for searching songs by title or artist",
+      "acceptanceCriteria": [
+        "Search input is prominently placed in the header",
+        "Search results update as user types or on submit",
+        "Results display matching songs"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Add a search input field to the header component. The search bar should be prominently placed and styled with the spiritual theme. Include a search icon and clear button. Wire up the search input to trigger search functionality with debouncing (300ms) as the user types. Display the LoginButton component in the header as well."
+        },
+        {
+          "path": "frontend/src/hooks/useSearchSongs.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that searches songs using the searchSongs(searchTerm) backend method. Accept the search term as a parameter. Return the query state including data, isLoading, and error. Enable the query only when the actor is available and search term is not empty. Use query key that includes the search term for proper caching."
+        },
+        {
+          "path": "frontend/src/pages/SearchResultsPage.tsx",
+          "operation": "create",
+          "description": "Create a search results page that displays songs matching the search query. Use the useSearchSongs hook to fetch results based on the search term from URL parameters. Display results using the SongCard component in a grid layout. Show a message when no results are found. Include loading states and error handling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement category filtering to browse songs by category",
+      "acceptanceCriteria": [
+        "Category filter UI is accessible and intuitive",
+        "Selecting a category filters the song list",
+        "Users can clear filters to see all songs"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CategoryFilter.tsx",
+          "operation": "create",
+          "description": "Create a category filter component with buttons or a dropdown for categories (worship, praise, devotional, etc.). Include an 'All' option to clear filters. Style with the spiritual theme using warm colors. The component should accept a callback prop to handle category selection and highlight the currently selected category."
+        },
+        {
+          "path": "frontend/src/hooks/useGetSongsByCategory.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that filters songs by category using the getSongsByCategory(category) backend method. Accept the category as a parameter. Return the query state including data, isLoading, and error. Enable the query only when the actor is available and a category is selected."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Integrate the CategoryFilter component into the homepage. Add state management for the selected category. When a category is selected, switch from useGetAllSongs to useGetSongsByCategory hook. When 'All' is selected, display all songs using useGetAllSongs. Update the song grid display based on the active filter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create admin interface with Internet Identity authentication for adding new songs",
+      "acceptanceCriteria": [
+        "Admin section is protected by Internet Identity authentication",
+        "Form includes all required fields for song entry",
+        "New songs are successfully saved and appear in the blog"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "create",
+          "description": "Create an admin page that is protected by Internet Identity authentication using the authorization component. Check if the user is an admin using isCallerAdmin() before displaying the admin interface. Show an AccessDeniedScreen component for non-admin users. Include the AddSongForm component for authenticated admins. Ensure users must be logged in before accessing this page."
+        },
+        {
+          "path": "frontend/src/components/AddSongForm.tsx",
+          "operation": "create",
+          "description": "Create a form component for adding new songs with fields for title (Telugu), artist, album, category (dropdown with worship, praise, devotional options), and lyrics content (textarea supporting Telugu). Include form validation to ensure all fields are filled. On submit, call the addSong() backend method with form data. Show success/error messages after submission. Clear the form on successful submission. Style the form with the spiritual theme."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create an AccessDeniedScreen component that displays a friendly message when unauthorized users try to access admin-only features. Include a button to return to the homepage. Style with the spiritual theme using warm colors and appropriate messaging."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component that prompts users to enter their name when they first log in with a new principal. Use the getCallerUserProfile() method to check if a profile exists, and saveCallerUserProfile() to save the new profile. Follow the authorization component's guidance for preventing modal flash by checking isFetched before showing the modal. Only show when isAuthenticated && !profileLoading && isFetched && userProfile === null. Clear all cached data on logout."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook following the authorization component's pattern to fetch the current user's profile using getCallerUserProfile(). Return custom state that properly reflects actor dependency to prevent profile setup modal flash. Set enabled to !!actor && !actorFetching, and return isLoading as actorFetching || query.isLoading, and isFetched as !!actor && query.isFetched."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to save the current user's profile using saveCallerUserProfile(profile). Include error handling and success callbacks. Invalidate the currentUserProfile query on success to refresh the cached profile data."
+        },
+        {
+          "path": "frontend/src/hooks/useIsCallerAdmin.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to check if the current user is an admin using isCallerAdmin() backend method. Enable the query only when the actor is available and user is authenticated. Return the query state including data (boolean), isLoading, and error."
+        },
+        {
+          "path": "frontend/src/hooks/useAddSong.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook to add a new song using the addSong(title, artist, album, category, lyrics) backend method. Accept song data as parameters. Include error handling for authorization failures with appropriate user-facing error messages. On success, invalidate the songs query to refresh the song list."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a LoginButton component following the authorization component's pattern. Use the useInternetIdentity hook to handle login/logout. On logout, clear the query client to remove all cached data. Handle the 'User is already authenticated' error by clearing and retrying. Show different button states for logging-in, logged-in (Logout), and logged-out (Login). Style with the spiritual theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design cohesive spiritual theme with warm colors, Telugu-friendly typography, and readable layout",
+      "acceptanceCriteria": [
+        "Color scheme uses warm, spiritual tones consistently",
+        "Typography supports Telugu script clearly and beautifully",
+        "Layout prioritizes content readability",
+        "Design creates a reverent, welcoming atmosphere"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement the spiritual theme with warm colors (gold #D4AF37, cream #FFF8DC, deep burgundy #800020) as primary colors. Add custom CSS variables for the color palette. Import Google Fonts or similar for Telugu-friendly typography (e.g., Noto Sans Telugu). Set base font styles that ensure Telugu characters render clearly. Add utility classes for spiritual decorative elements. Include the generated images as CSS background references where appropriate: frontend/public/assets/generated/logo-cross.dim_256x256.png for logo usage and frontend/public/assets/generated/hero-background.dim_1920x600.png for hero section backgrounds."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind configuration to include the custom spiritual color palette (gold, cream, burgundy) in the theme.colors section. Add custom font families for Telugu support. Configure spacing and typography scales that prioritize readability for both English and Telugu text. Add custom background image utilities if needed for the spiritual theme."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component that wraps all pages and provides consistent structure. Include the Header component with search bar and LoginButton, a main content area with appropriate padding and max-width for readability, and a footer with spiritual branding. Use the warm color scheme for backgrounds. Reference the generated hero background image frontend/public/assets/generated/hero-background.dim_1920x600.png as a background for a hero section on applicable pages. Reference the logo image frontend/public/assets/generated/logo-cross.dim_256x256.png in the header for branding."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create a Header component with spiritual theme styling using warm colors (burgundy background with gold accents). Include the site logo using the generated image frontend/public/assets/generated/logo-cross.dim_256x256.png, site title 'Telugu Christian Lyrics', search bar placeholder, and navigation links. Reserve space for the LoginButton component. Use Telugu-friendly typography. Ensure the header is sticky and responsive."
+        }
+      ]
+    }
+  ]
+}

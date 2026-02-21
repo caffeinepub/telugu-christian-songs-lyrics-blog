@@ -1,2 +1,3 @@
-# telugu-christian-songs-lyrics-blog
-Exported from Caffeine project: Telugu Christian Songs Lyrics Blog
+## Telugu Christian Songs Lyrics Blog
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`
